@@ -1,0 +1,27 @@
+[package]
+name = "skelly"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+repository = "https://github.com/FTRST/skelly-lib"
+description = "Control and speak through the SVI Animated Skelly: hold the BLE link, bring up the classic A2DP route, attest it, speak, and move the servos."
+
+[features]
+default = []
+# Real BLE radio + live session (btleplug). Off by default so the protocol and classifier
+# tests run with no radio permissions and no Bluetooth adapter.
+ble = ["dep:btleplug", "dep:tokio", "dep:futures", "dep:uuid"]
+
+[dependencies]
+btleplug = { version = "0.11", optional = true }
+tokio = { version = "1", features = ["rt-multi-thread", "time", "macros", "sync"], optional = true }
+futures = { version = "0.3", optional = true }
+uuid = { version = "1", optional = true }
+
+[[example]]
+name = "speak"
+required-features = ["ble"]
+
+[[example]]
+name = "servo"
+required-features = ["ble"]
