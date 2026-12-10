@@ -2,7 +2,7 @@
 //!
 //! Run: `cargo run --features ble --example speak -- "Hello from the Skelly library"`
 
-use skelly::{Config, Layer, Session};
+use skelly_ble::{Config, Layer, Session};
 
 #[tokio::main]
 async fn main() -> Result<(), String> {

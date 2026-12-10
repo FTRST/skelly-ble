@@ -5,7 +5,7 @@
 //! through the box**, and **move the servos** (head, arm, torso/waist).
 //!
 //! ```ignore
-//! use skelly::{Config, Session, Part, Mask};
+//! use skelly_ble::{Config, Session, Part, Mask};
 //! use std::time::Duration;
 //!
 //! # async fn demo() -> Result<(), String> {

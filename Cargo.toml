@@ -1,15 +1,24 @@
 [package]
-name = "skelly"
+name = "skelly-ble"
 version = "0.1.0"
 edition = "2021"
 license = "MIT"
-repository = "https://github.com/FTRST/skelly-lib"
-description = "Control and speak through the SVI Animated Skelly: hold the BLE link, bring up the classic A2DP route, attest it, speak, and move the servos."
+repository = "https://github.com/FTRST/skelly-ble"
+homepage = "https://github.com/FTRST/skelly-ble"
+documentation = "https://docs.rs/skelly-ble"
+description = "BLE + A2DP control for the SVI 12 ft Animated Skelly: hold the link, attest the audio route, speak, and move the servos."
+keywords = ["ble", "bluetooth", "a2dp", "animatronic", "hardware"]
+categories = ["hardware-support", "api-bindings"]
+readme = "README.md"
+include = ["src/**/*", "examples/**/*", "docs/**/*", "README.md", "LICENSE", "Cargo.toml"]
+
+[lib]
+name = "skelly_ble"
 
 [features]
-default = []
-# Real BLE radio + live session (btleplug). Off by default so the protocol and classifier
-# tests run with no radio permissions and no Bluetooth adapter.
+default = ["ble"]
+# Real BLE radio + live session (btleplug). Turn it off for pure protocol tests:
+#   cargo test --no-default-features
 ble = ["dep:btleplug", "dep:tokio", "dep:futures", "dep:uuid"]
 
 [dependencies]

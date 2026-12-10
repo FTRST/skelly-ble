@@ -3,7 +3,7 @@
 //! Run: `cargo run --features ble --example servo -- 01,02,04,07 4`
 //! (mask list, dwell seconds)
 
-use skelly::{Config, Mask, Session};
+use skelly_ble::{Config, Mask, Session};
 use std::time::Duration;
 
 #[tokio::main]
