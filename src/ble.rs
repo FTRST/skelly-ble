@@ -29,6 +29,11 @@ pub struct Discovered {
     pub name: Option<String>,
     pub address: String,
     pub rssi: Option<i16>,
+    pub tx_power: Option<i16>,
+    /// Service UUIDs advertised (identify the class of device).
+    pub services: Vec<String>,
+    /// Bluetooth SIG manufacturer company IDs from advertisement data.
+    pub manufacturer_ids: Vec<u16>,
 }
 
 /// Scan for advertising BLE peripherals for `timeout` and return them (deduped by address).
@@ -46,6 +51,8 @@ pub async fn scan(timeout: Duration) -> Result<Vec<Discovered>, String> {
             if let Ok(Some(props)) = p.properties().await {
                 let address = props.address.to_string();
                 let id = p.id().to_string();
+                let services: Vec<String> = props.services.iter().map(|u| u.to_string()).collect();
+                let manufacturer_ids: Vec<u16> = props.manufacturer_data.keys().copied().collect();
                 if let Some(existing) = out.iter_mut().find(|d| d.id == id) {
                     if props.rssi.is_some() {
                         existing.rssi = props.rssi;
@@ -53,8 +60,29 @@ pub async fn scan(timeout: Duration) -> Result<Vec<Discovered>, String> {
                     if props.local_name.is_some() {
                         existing.name = props.local_name.clone();
                     }
+                    if props.tx_power_level.is_some() {
+                        existing.tx_power = props.tx_power_level;
+                    }
+                    for s in services {
+                        if !existing.services.contains(&s) {
+                            existing.services.push(s);
+                        }
+                    }
+                    for m in manufacturer_ids {
+                        if !existing.manufacturer_ids.contains(&m) {
+                            existing.manufacturer_ids.push(m);
+                        }
+                    }
                 } else {
-                    out.push(Discovered { id, name: props.local_name.clone(), address, rssi: props.rssi });
+                    out.push(Discovered {
+                        id,
+                        name: props.local_name.clone(),
+                        address,
+                        rssi: props.rssi,
+                        tx_power: props.tx_power_level,
+                        services,
+                        manufacturer_ids,
+                    });
                 }
             }
         }

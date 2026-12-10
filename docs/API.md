@@ -38,8 +38,10 @@ pub struct Config {
 | close | `async fn close()` | release BLE; classic link ends ~2 s later |
 
 `scan(timeout: Duration) -> Result<Vec<Discovered>, String>` (free function) lists advertising
-peripherals for the UI's "Bluetooth check": `Discovered { id, name, address, rssi }`. `id` is the
-CoreBluetooth UUID (macOS reports `00:00:00:00:00:00` as the address, so key on `id`).
+peripherals for the UI's "Bluetooth check": `Discovered { id, name, address, rssi, tx_power,
+services, manufacturer_ids }`. `id` is the CoreBluetooth UUID (macOS reports
+`00:00:00:00:00:00` as the address, so key on `id`). `manufacturer_ids` are Bluetooth SIG company
+IDs (0x004C Apple, 0x00C4 LG Electronics, 0x05D6 Zhuhai Jieli); `services` are advertised UUIDs.
 
 Errors are plain strings, actionable:
 
