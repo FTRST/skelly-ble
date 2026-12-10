@@ -40,6 +40,8 @@ cargo run --features ble --example servo -- 01,02,04,07 4   # masks + dwell seco
 | **speak** | `Session::speak(text)` — `say` through `Animated Skelly(Live)`; requires `attested: PRESENT`; writes no frames |
 | **move servos** | `Session::move_mask(Mask, dwell)` or `move_parts(&[Part], dwell)` — `CA` bitmask + `E1` echo |
 | **read state** | `Session::status()` / `attested()` / `log()`; `refresh()` re-reads layers without BLE traffic |
+| **scan / select** | `scan(timeout)` → `Discovered { id, name, address, rssi }` for a "Bluetooth check" UI |
+| **any command** | `Session::command(cmd, payload, timeout)` — FD/FE/FA/E5/E0/E6/C6/CA + `BB<cmd>` reply |
 
 ## Features
 

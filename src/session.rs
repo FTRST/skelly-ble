@@ -145,4 +145,16 @@ impl Session {
         self.setup.ble.disconnect().await;
         self.log.push("BLE released — the classic link follows within ~2 s".into());
     }
+
+    /// Send one arbitrary command frame and wait for its `BB<cmd>` reply (console parity:
+    /// FD/FE/FA/E5/E0/E6/C6/CA all go through the same seam).
+    pub async fn command(&mut self, cmd: u8, payload: &[u8], timeout: Duration) -> Result<crate::ble::CommandReply, String> {
+        if self.setup.layers.ble != Layer::Present {
+            return Err("no live BLE link — open the session first".into());
+        }
+        let frame = self.setup.ble.write(cmd, payload).await?;
+        let reply = self.setup.ble.wait_reply(cmd, timeout).await;
+        self.log.push(format!("TX {frame} · RX {}", reply.clone().unwrap_or_else(|| "none".into())));
+        Ok(crate::ble::CommandReply { frame, reply })
+    }
 }

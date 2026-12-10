@@ -22,6 +22,54 @@ fn nt_uuid() -> Uuid {
     Uuid::from_u128(0x0000ae02_0000_1000_8000_00805f9b34fb)
 }
 
+/// A device seen during a BLE scan (the backend's "Bluetooth check").
+#[derive(Debug, Clone)]
+pub struct Discovered {
+    pub id: String,
+    pub name: Option<String>,
+    pub address: String,
+    pub rssi: Option<i16>,
+}
+
+/// Scan for advertising BLE peripherals for `timeout` and return them (deduped by address).
+pub async fn scan(timeout: Duration) -> Result<Vec<Discovered>, String> {
+    let manager = Manager::new().await.map_err(|e| format!("btleplug manager: {e}"))?;
+    let adapters = manager.adapters().await.map_err(|e| format!("adapters: {e}"))?;
+    let adapter = adapters.into_iter().next().ok_or("no Bluetooth adapter")?;
+    adapter.start_scan(ScanFilter::default()).await.map_err(|e| format!("scan: {e}"))?;
+
+    let deadline = Instant::now() + timeout;
+    let mut out: Vec<Discovered> = Vec::new();
+    while Instant::now() < deadline {
+        let peripherals = adapter.peripherals().await.unwrap_or_default();
+        for p in peripherals {
+            if let Ok(Some(props)) = p.properties().await {
+                let address = props.address.to_string();
+                let id = p.id().to_string();
+                if let Some(existing) = out.iter_mut().find(|d| d.id == id) {
+                    if props.rssi.is_some() {
+                        existing.rssi = props.rssi;
+                    }
+                    if props.local_name.is_some() {
+                        existing.name = props.local_name.clone();
+                    }
+                } else {
+                    out.push(Discovered { id, name: props.local_name.clone(), address, rssi: props.rssi });
+                }
+            }
+        }
+        tokio::time::sleep(Duration::from_millis(300)).await;
+    }
+    let _ = adapter.stop_scan().await;
+    Ok(out)
+}
+
+/// One command write + the `BB<cmd>` reply.
+pub struct CommandReply {
+    pub frame: String,
+    pub reply: Option<String>,
+}
+
 pub struct BleLink {
     peripheral: Peripheral,
     write_char: btleplug::api::Characteristic,

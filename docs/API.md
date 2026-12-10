@@ -34,7 +34,12 @@ pub struct Config {
 | attested | `fn attested() -> Layer` | combined verdict |
 | refresh | `fn refresh()` | re-read layers from the host; no BLE traffic |
 | log | `fn log() -> &[String]` | the setup + action transcript |
+| command | `async fn command(cmd, payload, timeout) -> Result<CommandReply, String>` | any `AA` frame (FD/FE/FA/E5/E0/E6/C6/CA) + its `BB<cmd>` reply — console parity |
 | close | `async fn close()` | release BLE; classic link ends ~2 s later |
+
+`scan(timeout: Duration) -> Result<Vec<Discovered>, String>` (free function) lists advertising
+peripherals for the UI's "Bluetooth check": `Discovered { id, name, address, rssi }`. `id` is the
+CoreBluetooth UUID (macOS reports `00:00:00:00:00:00` as the address, so key on `id`).
 
 Errors are plain strings, actionable:
 

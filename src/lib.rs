@@ -50,6 +50,6 @@ pub use host::{
 pub use protocol::{build_request, crc8, hex, parse_reply, unhex, Mask, Part, Reply, CMD_CA, CMD_C6, CMD_D0, CMD_E0, CMD_E1, CMD_E5, CMD_E6, CMD_FA, CMD_FD, CMD_FE};
 
 #[cfg(feature = "ble")]
-pub use ble::BleLink;
+pub use ble::{scan, BleLink, CommandReply, Discovered};
 #[cfg(feature = "ble")]
 pub use session::{MoveEcho, Session, Status};
