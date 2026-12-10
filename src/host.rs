@@ -154,7 +154,7 @@ impl Default for Config {
 
 /// Platform adapter. macOS implementation shells out to the measured tools; a mock exists for
 /// tests and demo runs.
-pub trait Host {
+pub trait Host: Send + Sync {
     fn paired(&self) -> bool;
     fn unpair(&self) -> Result<(), String>;
     fn pair(&self, pin: &str) -> Result<bool, String>;
