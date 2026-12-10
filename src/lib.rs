@@ -18,6 +18,13 @@
 //!
 //! (Run with `--features ble`; the snippet is `ignore` so `cargo test` stays radio-free.)
 //!
+//! ## Reference server
+//!
+//! A public WebSocket + HTTP reference implementation lives at
+//! <https://github.com/FTRST/skelly-example-server>. It owns the connection status, servo masks, TTS
+//! over `/stream`, and JSON payload replay, and depends on this crate (`skelly-ble = "0.1"`). Use it
+//! as the starting point for a service that drives the box.
+//!
 //! ## Features
 //!
 //! - `ble` (off by default) compiles the btleplug link and the live [`Session`]. Without it the

@@ -146,3 +146,10 @@ CMD_FD, CMD_FE, CMD_CA, CMD_E1, CMD_E0, CMD_E5, CMD_E6, CMD_FA, CMD_C6, CMD_D0
 6. Poll `system_profiler` for `Services:` on the **classic MAC** until `A2DP` appears (12 s).
 7. If profiles `PRESENT`: `SwitchAudioSource -s "Animated Skelly(Live)"`.
 8. Read output + `Transport:` → build five layers → `attest`.
+
+## Reference server
+
+**[`skelly-example-server`](https://github.com/FTRST/skelly-example-server)** — a public WebSocket +
+HTTP service built on this crate. It owns `/scan`, `/connect`, `/disconnect`, `/status`, `/cmd`,
+`/move`, `/speak`, `/play`, and the `/stream` WebSocket. Use it as the reference for a running
+service; this crate is the library it calls.

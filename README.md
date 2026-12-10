@@ -48,6 +48,14 @@ async fn main() -> Result<(), String> {
 `ALL` (`07`), `EVERY_PART` (`FF`), `NONE` (`00`). There is **no per-servo angle command** — the mask
 selects which body groups perform the choreography stored on the box.
 
+## Reference server
+
+A public, runnable example that uses this crate:
+**[`skelly-example-server`](https://github.com/FTRST/skelly-example-server)** — a WebSocket + HTTP
+service that owns connection status (`/scan`, `/connect`, `/disconnect`, `/status`), servo masks
+(`/move`, `cmd CA`), TTS (`/speak`, streamed), and JSON payload replay (`/play`). Start there if you
+want a service rather than a library call.
+
 ## Features
 
 - **`ble` (default)** — btleplug link + live `Session`.

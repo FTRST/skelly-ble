@@ -1,6 +1,6 @@
 [package]
 name = "skelly-ble"
-version = "0.1.0"
+version = "0.1.1"
 edition = "2021"
 license = "MIT"
 repository = "https://github.com/FTRST/skelly-ble"
@@ -10,7 +10,7 @@ description = "BLE + A2DP control for the SVI 12 ft Animated Skelly: hold the li
 keywords = ["ble", "bluetooth", "a2dp", "animatronic", "hardware"]
 categories = ["hardware-support", "api-bindings"]
 readme = "README.md"
-include = ["src/**/*", "examples/**/*", "docs/**/*", "README.md", "LICENSE", "Cargo.toml"]
+include = ["src/**/*", "examples/**/*", "docs/**/*", "README.md", "CHANGELOG.md", "LICENSE", "Cargo.toml"]
 
 [lib]
 name = "skelly_ble"
